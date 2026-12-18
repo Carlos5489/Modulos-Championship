@@ -1,5 +1,3 @@
-`timescale 1ns / 1ps
-
 module MULT (
     input  [31:0] i_A,          
     input  [31:0] i_B,          
