@@ -1,5 +1,3 @@
-`timescale 1ns / 1ps
-
 module LSU(
     input  [31:0] core_data_o, core_address_o, mem_data_o,
     output reg [31:0] mem_data_i, core_data_i,
