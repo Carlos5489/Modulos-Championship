@@ -12,7 +12,7 @@
 `define c_WRITE_BACK_MEMORY 2'b10
 
 module REGISTER_UNIT (
-    input [31:0] i_Memory_Data,       // dado vindo do DMEM
+    input [31:0] i_Memory_Data,       // dado vindo do LSU
     input [31:0] i_ALU_Output,
     input [31:0] i_Instruction,       // dado vindo do IMEM
     input [1:0] i_Write_Back_Sel,
@@ -26,7 +26,7 @@ module REGISTER_UNIT (
     output [31:0] o_IR_Output,
     output [31:0] o_PC_Output,
     output [31:0] o_Data_Rs_1,
-  	output [31:0] o_Data_Rs_2,
+  	output [31:0] o_Data_Rs_2
 );
 
     /* Instruction Register (IR) */
@@ -53,7 +53,7 @@ module REGISTER_UNIT (
             r_PC_Output <= `c_PC_INITIAL_VALUE;   // reseta o PC
         end
 
-        else if (i_PC_Sel) r_PC_Output <= i_PC_Sel ? w_PC_Target : w_PC_Plus_4;
+        else if (i_PC_Write) r_PC_Output <= i_PC_Sel ? w_PC_Target : w_PC_Plus_4;
     end
 
     assign o_PC_Output = r_PC_Output;
