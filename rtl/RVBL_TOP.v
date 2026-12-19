@@ -10,6 +10,9 @@
  *    rx_i -->|      +---- data_o ---+-- mux <----+          |
  *            +---------------------------------------------+
  *
+ * IMEM: firmware completo (IMEM.v) por padrão; com a macro RVBL2_IMEM_MOCK
+ *       usa o programa reduzido do IMEM_MOCK.v (fluxo do OpenLane).
+ *
  * Mapa de memória:
  *   IMEM  0x0040_0000 - 0x007F_FFFF
  *   DMEM  0x1001_0000 - 0x1001_1FFF
@@ -87,8 +90,16 @@ module RVBL_TOP (
 
     // -------------------------------------------------------------------------
     // Memória de instruções (ROM, leitura síncrona)
+    //   Simulação / validação : IMEM.v      (firmware oficial completo)
+    //   OpenLane              : IMEM_MOCK.v (3 instruções), com a macro
+    //                           RVBL2_IMEM_MOCK definida no config.json
+    // O nome da instância (u_IMEM) é o mesmo nos dois casos.
     // -------------------------------------------------------------------------
+`ifdef RVBL2_IMEM_MOCK
+    IMEM_MOCK u_IMEM (
+`else
     IMEM u_IMEM (
+`endif
         .i_Clk           (clk_i),
         .i_Rst           (rst_i),
         .i_Address       (w_Mem_Address),

@@ -1,5 +1,10 @@
+`include "rvbl2_defines.vh"
+
 /*
-    Data Memory
+    Data Memory (DMEM)
+    SRAM de 8 kB (Block Guide, Tabela 13): 0x1001_0000 - 0x1001_1FFF
+    2048 palavras de 32 bits, escrita por byte e leitura síncronas.
+    Tamanho definido em rvbl2_defines.vh (c_DMEM_WORDS / c_DMEM_WORD_ADDR_W).
 */
 
 module DMEM (
@@ -13,10 +18,10 @@ module DMEM (
 
     output reg [31:0] o_Data
 );  
-    /* 8KB SRAM: 2048 palavras de 32 bits */
-    reg [31:0] r_Contents [0:2047];
+    /* 8 kB: 2048 palavras de 32 bits */
+    reg [31:0] r_Contents [0:`c_DMEM_WORDS-1];
 
-    wire [10:0] w_Word_Addr = i_Address[12:2]; // word index
+    wire [`c_DMEM_WORD_ADDR_W-1:0] w_Word_Addr = i_Address[`c_DMEM_WORD_ADDR_W+1:2]; // índice da palavra
     
     // Synchronous Write 
     always @(posedge i_Clk) begin
