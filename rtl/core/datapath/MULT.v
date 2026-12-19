@@ -1,15 +1,11 @@
+`include "rvbl2_defines.vh"
+
 module MULT (
     input  [31:0] i_A,          
     input  [31:0] i_B,          
     input  [3:0]  i_Mult_Sel,  
     output [31:0] o_Result
 );
-    
-    // Instruções de multiplicação de acordo com o sinal de controle da UC
-    localparam c_MUL    = 4'h0;
-    localparam c_MULH   = 4'h1;
-    localparam c_MULHSU = 4'h2;
-    localparam c_MULHU  = 4'h3;
 
     // Controle dos três multiplexadores
     reg r_A_Signed;   // 1'b1 = A com sinal
@@ -19,10 +15,10 @@ module MULT (
     // Seleção das entradas conforme a instrução
     always @(*) begin
         case (i_Mult_Sel)
-            c_MUL:    begin r_A_Signed = 1'b1; r_B_Signed = 1'b1; r_High = 1'b0; end
-            c_MULH:   begin r_A_Signed = 1'b1; r_B_Signed = 1'b1; r_High = 1'b1; end
-            c_MULHSU: begin r_A_Signed = 1'b1; r_B_Signed = 1'b0; r_High = 1'b1; end
-            c_MULHU:  begin r_A_Signed = 1'b0; r_B_Signed = 1'b0; r_High = 1'b1; end
+            `c_MULT_MUL:    begin r_A_Signed = 1'b1; r_B_Signed = 1'b1; r_High = 1'b0; end
+            `c_MULT_MULH:   begin r_A_Signed = 1'b1; r_B_Signed = 1'b1; r_High = 1'b1; end
+            `c_MULT_MULHSU: begin r_A_Signed = 1'b1; r_B_Signed = 1'b0; r_High = 1'b1; end
+            `c_MULT_MULHU:  begin r_A_Signed = 1'b0; r_B_Signed = 1'b0; r_High = 1'b1; end
             default:  begin r_A_Signed = 1'b1; r_B_Signed = 1'b1; r_High = 1'b0; end
         endcase
     end

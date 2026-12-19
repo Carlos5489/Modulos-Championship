@@ -1,3 +1,5 @@
+`include "rvbl2_defines.vh"
+
 module CRC_RV32 (
     input  [31:0] i_A,       // rs1: dado (8, 16 ou 32 bits)
     input  [31:0] i_B,       // rs2: CRC inicial / acumulado [15:0]
@@ -5,7 +7,7 @@ module CRC_RV32 (
     output reg [31:0] o_Result
 );
 
-    localparam [15:0] c_POLY = 16'h1021;
+    localparam [15:0] c_POLY = `c_CRC_POLY;
 
     // Resultados
     reg [15:0] r_Crc8;

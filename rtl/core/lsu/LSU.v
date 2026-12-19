@@ -1,3 +1,5 @@
+`include "rvbl2_defines.vh"
+
 module LSU(
     input  [31:0] core_data_o, core_address_o, mem_data_o,
     output reg [31:0] mem_data_i, core_data_i,
@@ -10,7 +12,7 @@ module LSU(
     localparam BYTE_1 = 2'b00;
     localparam BYTE_2 = 2'b01;
     localparam BYTE_3 = 2'b10;
-    localparam BYTE_4 = 2'b11; 
+    localparam BYTE_4 = 2'b11;
     
     // Passagem de endereço do núcleo para a memória. 
     // Os dois bits menos significativos são ignorados, uma vez que representam apenas o byte a ser lido/escrito
@@ -25,7 +27,7 @@ module LSU(
         case (op_size_o)
         
             // LB
-            3'b000: begin
+            `c_F3_LB: begin
                 case (core_address_o[1:0])
                     BYTE_1: core_data_i = {{24{mem_data_o[7]}}, mem_data_o[7:0]};
                     BYTE_2: core_data_i = {{24{mem_data_o[15]}}, mem_data_o[15:8]};
@@ -36,7 +38,7 @@ module LSU(
             end
             
             // LH
-            3'b001: begin
+            `c_F3_LH: begin
                 if (core_address_o[1])
                     core_data_i = {{16{mem_data_o[31]}}, mem_data_o[31:16]};
                 else
@@ -44,10 +46,10 @@ module LSU(
             end
             
             // LW
-            3'b010: core_data_i = mem_data_o;
+            `c_F3_LW: core_data_i = mem_data_o;
             
             // LBU
-            3'b100: begin
+            `c_F3_LBU: begin
                 case (core_address_o[1:0])
                     BYTE_1: core_data_i = {24'b0, mem_data_o[7:0]};
                     BYTE_2: core_data_i = {24'b0, mem_data_o[15:8]};
@@ -58,7 +60,7 @@ module LSU(
             end
             
             // LHU
-            3'b101: begin
+            `c_F3_LHU: begin
                 if (core_address_o[1])
                     core_data_i = {16'b0, mem_data_o[31:16]};
                 else
@@ -80,7 +82,7 @@ module LSU(
         case (op_size_o)
         
             // SB
-            3'b000: begin
+            `c_F3_SB: begin
                 case (core_address_o[1:0])
                     BYTE_1: begin
                         mem_data_i = {24'b0, core_data_o[7:0]};
@@ -106,7 +108,7 @@ module LSU(
             end
             
             // SH
-            3'b001: begin
+            `c_F3_SH: begin
                 if (core_address_o[1]) begin 
                     mem_data_i = {core_data_o[15:0],16'b0};
                     byte_write_i = 4'b1100;
@@ -117,8 +119,8 @@ module LSU(
                 end
             end
             
-            //SW
-            3'b010: begin
+            // SW
+            `c_F3_SW: begin
                 mem_data_i = core_data_o;
                 byte_write_i = 4'b1111;
             end
