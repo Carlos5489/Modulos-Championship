@@ -10,7 +10,7 @@ module LSU(
     localparam BYTE_1 = 2'b00;
     localparam BYTE_2 = 2'b01;
     localparam BYTE_3 = 2'b10;
-    localparam BYTE_4 = 2'b11;
+    localparam BYTE_4 = 2'b11; 
     
     // Passagem de endereço do núcleo para a memória. 
     // Os dois bits menos significativos são ignorados, uma vez que representam apenas o byte a ser lido/escrito
