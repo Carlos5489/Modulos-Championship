@@ -1,24 +1,14 @@
 /*
  * IMEM_MOCK
- * Memória de instruções reduzida para o fluxo do OpenLane
- * (README do firmware CCX_Brasil_Edition_Firmware_Stage_2, "Mock Simples").
+ * Memória de instruções reduzida (Mock Simples) para o ChipInventor.
  *
- * O firmware completo (IMEM.v) vira um grande bloco de lógica combinacional na
- * síntese e gera células desnecessárias. Para a implementação física usa-se
- * este programa de 3 instruções:
- *
+ * Programa de 3 instruções:
  *     0x0040_0000: addi x5, x0, 10     ->  x5 = 10
  *     0x0040_0004: addi x6, x0, 5      ->  x6 = 5
  *     0x0040_0008: add  x7, x5, x6     ->  x7 = 15   (resultado esperado)
  *     demais endereços: NOP (addi x0, x0, 0)
  *
- * IMPORTANTE: a interface e a temporização são IGUAIS às da IMEM.v
- * (leitura síncrona com oe), porque a Unidade de Controle conta com a
- * instrução chegando em data_o no estado DECODE. O mock do README é
- * combinacional; aqui ele foi adaptado para não alterar o núcleo.
- *
- * Seleção: o RVBL_TOP usa este módulo quando a macro RVBL2_IMEM_MOCK está
- * definida (no OpenLane: "VERILOG_DEFINES": ["RVBL2_IMEM_MOCK"]).
+ * Interface e temporização síncronas iguais às da IMEM.v.
  */
 module IMEM_MOCK_RV32 (
     input             i_Clk,
